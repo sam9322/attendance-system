@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset System Data</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .btn { padding: 15px 30px; font-size: 20px; background: #ef4444; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+    <h1>System Reset</h1>
+    <p>Clicking this button will completely wipe all offline data, including all offline student profiles, teacher data, attendance, and exam marks from this browser.</p>
+    <button class="btn" onclick="clearData()">Wipe All Local Data</button>
+
+    <script>
+        function clearData() {
+            if(confirm("Are you absolutely sure you want to delete ALL offline data? This cannot be undone!")) {
+                localStorage.clear();
+                alert("All local data has been wiped successfully! You can now close this tab and open the main website.");
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>

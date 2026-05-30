@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration - Smart Attendance</title>
+    <link rel="icon" href="./images/favicon.ico.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --primary-hover: #0284c7;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --bg-gray: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 24px;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-group {
+            width: 100%;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13.5px;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .auth-links {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .auth-links a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <div class="container">
+        <div class="logo-container">
+            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5,30 A25,25 0 0,1 55,30" stroke="url(#grad1)" stroke-width="4" stroke-linecap="round" />
+                <path d="M15,30 A15,15 0 0,1 45,30" stroke="url(#grad2)" stroke-width="4" stroke-linecap="round" />
+                <path d="M25,30 A5,5 0 0,1 35,30" stroke="url(#grad3)" stroke-width="4" stroke-linecap="round" />
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f43f5e" />
+                        <stop offset="50%" stop-color="#d946ef" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f43f5e" />
+                        <stop offset="50%" stop-color="#d946ef" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f43f5e" />
+                        <stop offset="50%" stop-color="#d946ef" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <h1 class="title">Teacher Registration</h1>
+        <p class="subtitle">Create an account to manage your students and classes.</p>
+
+        <form id="teacherRegisterForm">
+            <div class="input-group">
+                <label class="input-label">Full Name</label>
+                <input type="text" id="teacherName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Email Address (@gmail.com)</label>
+                <input type="email" id="registerEmail" placeholder="[EMAIL_ADDRESS]" required>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Subjects (comma separated)</label>
+                <input type="text" id="teacherSubjects" placeholder="RS, BDA, DE, DL, AML" required>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <input type="password" id="registerPassword" placeholder="Create a password" required>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+            </div>
+
+            <button type="submit" id="registerSubmit" class="btn-primary">Register Account</button>
+        </form>
+
+        <div class="auth-links">
+            Already have an account? <a href="index.html">Log In</a>
+        </div>
+    </div>
+
+    <!-- Firebase Registration Logic -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js';
+        import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC20qQSwsHuAxG2K_yXkbVh9yeoCvRo3Rc",
+            authDomain: "attendance-management-37edd.firebaseapp.com",
+            projectId: "attendance-management-37edd",
+            storageBucket: "attendance-management-37edd.firebasestorage.app",
+            messagingSenderId: "958658757619",
+            appId: "1:958658757619:web:2cd6b516b1035b4a308886",
+            measurementId: "G-Y0MP3PTB7Q"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        document.getElementById('teacherRegisterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('registerEmail').value.trim();
+            const name = document.getElementById('teacherName').value.trim();
+            const subjectsStr = document.getElementById('teacherSubjects').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const btn = document.getElementById('registerSubmit');
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            if (!email.endsWith("@gmail.com")) {
+                alert("Only @gmail.com emails are supported for teachers.");
+                return;
+            }
+
+            btn.innerText = 'Creating Account...';
+            btn.disabled = true;
+
+            try {
+                // Register user with Firebase Auth
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Save teacher details to Firestore
+                const subjects = subjectsStr.split(',').map(s => s.trim()).filter(s => s !== "");
+                await setDoc(doc(db, "teachers", user.uid), {
+                    name: name,
+                    email: email,
+                    subjects: subjects,
+                    role: "teacher",
+                    createdAt: new Date().toISOString()
+                });
+
+                // Also save to localStorage for faster offline access if needed
+                const teacherProfile = {
+                    name: name,
+                    email: email,
+                    subjects: subjects,
+                    role: "teacher"
+                };
+                localStorage.setItem('teacherProfile_' + email, JSON.stringify(teacherProfile));
+                localStorage.setItem("userRole", "teacher");
+                localStorage.setItem("currentUser", email);
+
+                alert("Teacher registered successfully!");
+                window.location.href = "admin_dashboard.html";
+            } catch (error) {
+                console.error("Error registering teacher:", error);
+                alert("Registration failed: " + error.message);
+                btn.innerText = 'Register Account';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

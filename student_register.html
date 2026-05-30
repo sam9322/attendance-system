@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Attendance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <style>
+        :root {
+            --primary-blue: #0ea5e9;
+            --primary-hover: #0284c7;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --bg-gray: #f8fafc;
+            --google-btn-hover: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-container {
+            margin-bottom: 24px;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .login-subtitle strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .divider {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .divider span {
+            padding: 0 10px;
+        }
+
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .input-group {
+            width: 100%;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+        }
+
+        .input-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 4px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.2), 0 2px 4px -1px rgba(14, 165, 233, 0.1);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .auth-links {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .auth-links a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .auth-links a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 64px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--primary-blue);
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+        
+        .loading {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Recreated logo using SVG -->
+        <div class="logo-container">
+            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5,30 A25,25 0 0,1 55,30" stroke="url(#grad1)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M15,30 A15,15 0 0,1 45,30" stroke="url(#grad2)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M25,30 A5,5 0 0,1 35,30" stroke="url(#grad3)" stroke-width="4" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f43f5e" />
+                        <stop offset="50%" stop-color="#d946ef" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f43f5e" />
+                        <stop offset="50%" stop-color="#d946ef" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f43f5e" />
+                        <stop offset="50%" stop-color="#d946ef" />
+                        <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="login-subtitle">
+            Create your account for <strong>Smart Attendance</strong>
+        </div>
+
+        <form id="studentRegistrationForm">
+            <div class="input-group">
+                <input type="email" id="studentEmail" placeholder="Email address" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="Full name" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentUserPrnNo" placeholder="Roll Number (PRN)" required>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="studentMobile" placeholder="Mobile Number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
+            </div>
+            <div class="input-group">
+                <select id="studentDepartment" style="width: 100%; padding: 11px 14px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 13px; color: var(--text-dark); background: white;" required>
+                    <option value="" disabled selected>Select Department/Class</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentSubjects" placeholder="e.g., RS, BDA, DE, DL, AML" required>
+            </div>
+            <div class="input-group" style="text-align: left;">
+                <label for="studentPhoto" style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px; display: block;">Upload Profile Photo (Optional)</label>
+                <input type="file" id="studentPhoto" accept="image/jpeg, image/png, image/jpg" style="padding: 8px;">
+            </div>
+            <div class="input-group">
+                <input type="password" id="studentPassword" placeholder="Create password" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="studentConfirmPassword" placeholder="Confirm password" required>
+            </div>
+            <button type="submit" id="studentRegisterSubmit" class="btn-primary">Register</button>
+        </form>
+
+        <div class="auth-links">
+            <p>Already have an account? <a href="student_login.html">Log in</a></p>
+        </div>
+
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="copyright">
+                Copyright &copy; 2024 Smart Attendance. All rights reserved.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js';
+      import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js';
+      import { getFirestore, doc, setDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js';
+
+      const firebaseConfig = {
+          apiKey: "AIzaSyC20qQSwsHuAxG2K_yXkbVh9yeoCvRo3Rc",
+          authDomain: "attendance-management-37edd.firebaseapp.com",
+          projectId: "attendance-management-37edd",
+          storageBucket: "attendance-management-37edd.firebasestorage.app",
+          messagingSenderId: "958658757619",
+          appId: "1:958658757619:web:2cd6b516b1035b4a308886",
+          measurementId: "G-Y0MP3PTB7Q"
+      };
+      
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+
+      const studentRegistrationForm = document.getElementById("studentRegistrationForm");
+      const studentEmailInput = document.getElementById("studentEmail");
+      const studentNameInput = document.getElementById("studentName");
+      const studentUserPrnNoInput = document.getElementById("studentUserPrnNo");
+      const studentMobileInput = document.getElementById("studentMobile");
+      const studentDepartmentInput = document.getElementById("studentDepartment");
+      const studentPhotoInput = document.getElementById("studentPhoto");
+      const studentSubjectsInput = document.getElementById("studentSubjects");
+      const studentPasswordInput = document.getElementById("studentPassword");
+      const studentConfirmPasswordInput = document.getElementById("studentConfirmPassword");
+      const submitBtn = document.getElementById("studentRegisterSubmit");
+
+      studentRegistrationForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          
+          // Add loading animation
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+          submitBtn.disabled = true;
+          studentRegistrationForm.classList.add('loading');
+          
+          const email = studentEmailInput.value.trim();
+          const name = studentNameInput.value.trim();
+          const userPrnNo = studentUserPrnNoInput.value.trim();
+          const mobile = studentMobileInput.value.trim();
+          const department = studentDepartmentInput.value;
+          const subjects = studentSubjectsInput.value;
+          const password = studentPasswordInput.value;
+          const confirmPassword = studentConfirmPasswordInput.value;
+
+          if (password !== confirmPassword) {
+              alert("Passwords do not match!");
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              studentRegistrationForm.classList.remove('loading');
+              return;
+          }
+
+          if (email.includes("@teacher.com")) {
+              alert("Teacher accounts cannot be registered here.");
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              studentRegistrationForm.classList.remove('loading');
+              return;
+          }
+          
+          let photoDataUrl = "";
+          if (studentPhotoInput.files && studentPhotoInput.files[0]) {
+              const file = studentPhotoInput.files[0];
+              // Image format validation is also handled by 'accept' attribute, but let's double check
+              if (!file.type.match('image.*')) {
+                  alert("Please upload a valid image file (JPG, PNG).");
+                  submitBtn.innerHTML = originalText;
+                  submitBtn.disabled = false;
+                  studentRegistrationForm.classList.remove('loading');
+                  return;
+              }
+              
+              const reader = new FileReader();
+              photoDataUrl = await new Promise((resolve) => {
+                  reader.onload = (e) => resolve(e.target.result);
+                  reader.readAsDataURL(file);
+              });
+          }
+
+          try {
+              // Check if PRN is already registered in Firestore
+              const prnQuery = query(collection(db, "students"), where("userPrnNo", "==", userPrnNo));
+              const querySnapshot = await getDocs(prnQuery);
+              
+              if (!querySnapshot.empty) {
+                  alert("This Roll Number (PRN) is already registered.");
+                  submitBtn.innerHTML = originalText;
+                  submitBtn.disabled = false;
+                  studentRegistrationForm.classList.remove('loading');
+                  return;
+              }
+
+              // Register user with Firebase Auth
+              const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+              const user = userCredential.user;
+
+              const studentProfile = {
+                  email: email,
+                  name: name,
+                  userPrnNo: userPrnNo,
+                  mobile: mobile,
+                  department: department,
+                  photo: photoDataUrl,
+                  subjects: subjects.split(',').map(s => s.trim()).filter(s => s.length > 0),
+                  role: "student",
+                  createdAt: new Date().toISOString()
+              };
+
+              // Save to Firestore
+              await setDoc(doc(db, "students", user.uid), studentProfile);
+
+              // Update the global offline students database for Admin Dashboard visibility
+              let studentsDb = JSON.parse(localStorage.getItem('students_db') || '[]');
+              const existingIndex = studentsDb.findIndex(s => s.userPrnNo === userPrnNo);
+              const offlineStudentObj = {
+                  id: 'stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                  name: name,
+                  email: email,
+                  userPrnNo: userPrnNo,
+                  role: 'student',
+                  attendance: {},
+                  examMarks: {},
+                  subjects: studentProfile.subjects
+              };
+              if (existingIndex !== -1) {
+                  offlineStudentObj.id = studentsDb[existingIndex].id;
+                  offlineStudentObj.attendance = studentsDb[existingIndex].attendance || {};
+                  offlineStudentObj.examMarks = studentsDb[existingIndex].examMarks || {};
+                  studentsDb[existingIndex] = offlineStudentObj;
+              } else {
+                  studentsDb.push(offlineStudentObj);
+              }
+              localStorage.setItem('students_db', JSON.stringify(studentsDb));
+
+              // Save purely to LocalStorage to avoid Firebase locked-database errors for offline mode
+              localStorage.setItem('userProfile_' + email, JSON.stringify(studentProfile));
+              localStorage.setItem('userRole', 'student');
+              localStorage.setItem('currentUser', email);
+
+              alert("Registration successful! Logging you in...");
+              
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              studentRegistrationForm.classList.remove('loading');
+              
+              window.location.href = "student_dashboard.html";
+          } catch (error) {
+              console.error("Error registering student:", error);
+              // Handle email already in use error specifically
+              if (error.code === 'auth/email-already-in-use') {
+                  alert("This email address is already registered.");
+              } else {
+                  alert("Registration failed: " + error.message);
+              }
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              studentRegistrationForm.classList.remove('loading');
+          }
+      });
+    </script>
+  </body>
+
+</html> 
